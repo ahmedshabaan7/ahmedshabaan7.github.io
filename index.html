@@ -1,63 +1,355 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ahmed Shabaan — CV</title>
-<meta name="description" content="Ahmed Shabaan — Sales Representative and Assistant Engineer at Power Egypt. CCTV, CCNA, computer maintenance, digital marketing and AI content creation.">
+<script>if(window.top!==window.self){document.documentElement.style.display='none';try{window.top.location.replace(window.self.location.href)}catch(e){}}</script>
+<title>أحمد شعبان — مهندس صيانة لابتوب وكاميرات CCTV</title>
+<meta name="description" content="أحمد شعبان: صيانة لابتوب ومازربورد، تركيب وصيانة كاميرات CCTV في Power Egypt، تصميم مواقع ومحتوى بالذكاء الاصطناعي. المطرية، القاهرة.">
 <style>
-:root{--bg:#0c0a09;--card:#1c1917;--gold:#ca8a04;--text:#fafaf9;--muted:#d6d3d1}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
-main{max-width:900px;margin:auto;padding:48px 20px}h1{font-size:44px;letter-spacing:2px;margin:0}h2{color:var(--gold);border-bottom:1px solid #44403c;padding-bottom:6px;margin-top:36px}
-.role{color:var(--gold);font-size:20px}.muted{color:var(--muted)}a{color:#facc15}.card{background:var(--card);border:1px solid #44403c;border-radius:16px;padding:20px;margin:16px 0}
-ul{padding-left:20px}button{background:var(--gold);color:#111;border:0;border-radius:999px;padding:12px 22px;font-weight:700;cursor:pointer}
-@media print{button{display:none}body{background:#fff;color:#111}.card{background:#fff;border-color:#ccc}h2{color:#111}}
+:root{
+  --bg:#101010;
+  --panel:#171717;
+  --line:#2b2b2b;
+  --text:#f4f4f1;
+  --muted:#b8b8b2;
+  --accent:#e0a81c; /* لون الأكسنت الوحيد: للي يتداس بس */
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic","Noto Sans Arabic",Arial,sans-serif;
+  font-size:16px;
+  line-height:1.75;
+  overflow-x:hidden;
+  padding-bottom:76px; /* مكان الشريط السفلي الثابت */
+}
+a{color:var(--accent);text-decoration:none}
+a:hover,a:focus-visible{text-decoration:underline}
+img{max-width:100%}
+
+/* ===== أول شاشة ===== */
+.hero{
+  position:relative;
+  height:100svh;
+  min-height:540px;
+  overflow:hidden;
+  background:var(--bg);
+}
+/* إضاءة ناعمة واحدة فوق الصورة */
+.hero-light{
+  position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 62% 46% at 50% 30%,rgba(255,244,214,.13),rgba(255,244,214,0) 70%);
+}
+.hero-name{
+  position:absolute;
+  top:34%;right:0;left:0;
+  transform:translateY(-50%);
+  margin:0;
+  text-align:center;
+  white-space:nowrap;
+  font-weight:800;
+  line-height:1.25;
+  letter-spacing:0;
+  font-size:17vw; /* قيمة احتياطية، والسكريبت بيظبطها على عرض الشاشة بالظبط */
+  color:var(--text);
+  z-index:1;
+  user-select:none;
+}
+.hero-photo-wrap{
+  position:absolute;
+  z-index:2;
+  left:50%;
+  bottom:64px;
+  transform:translateX(-50%);
+  height:min(66svh,720px);
+  aspect-ratio:3/4;
+  max-width:88vw;
+}
+/* ظل واحد تحت الصورة */
+.hero-photo-wrap::after{
+  content:"";
+  position:absolute;
+  right:6%;left:6%;bottom:-26px;height:34px;
+  background:radial-gradient(ellipse at center,rgba(0,0,0,.75),rgba(0,0,0,0) 70%);
+  z-index:-1;
+}
+.hero-photo{
+  width:100%;height:100%;
+  object-fit:cover;
+  object-position:50% 12%;
+  display:block;
+  will-change:transform;
+}
+.hero-fact{
+  position:absolute;z-index:3;
+  margin:0;
+  max-width:min(36vw,240px);
+  font-size:13px;
+  line-height:1.6;
+  color:var(--muted);
+}
+.hero-fact strong{color:var(--text);font-weight:700;display:block;font-size:14px}
+.fact-tr{top:22px;right:22px;text-align:right}
+.fact-tl{top:22px;left:22px;text-align:left}
+.fact-br{bottom:92px;right:22px;text-align:right}
+.fact-bl{bottom:92px;left:22px;text-align:left}
+@media (max-width:640px){
+  .hero-fact{font-size:12px;max-width:42vw}
+  .hero-fact strong{font-size:12.5px}
+  .fact-tr,.fact-br{right:14px}
+  .fact-tl,.fact-bl{left:14px}
+  .fact-tr,.fact-tl{top:14px}
+  .fact-br,.fact-bl{bottom:88px}
+  .hero-photo-wrap{height:min(50svh,560px);bottom:168px}
+  .hero-name{top:28%}
+}
+
+/* ===== الشريط السفلي ===== */
+.bottom-bar{
+  position:fixed;
+  right:0;left:0;bottom:0;
+  z-index:10;
+  display:flex;
+  align-items:center;
+  gap:18px;
+  padding:10px 22px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(16,16,16,.78);
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+  border-top:1px solid var(--line);
+}
+.bottom-bar .who{color:var(--text);font-weight:700;white-space:nowrap}
+.bottom-bar .mail{color:var(--accent);direction:ltr;unicode-bidi:embed;font-size:14px;min-height:44px;display:inline-flex;align-items:center}
+.btn-main{
+  margin-inline-start:auto;
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;
+  padding:10px 30px;
+  background:var(--accent);
+  color:#141414;
+  font-weight:800;
+  font-size:16px;
+  border:0;
+  border-radius:2px;
+  cursor:pointer;
+}
+.btn-main:hover,.btn-main:focus-visible{text-decoration:none;filter:brightness(1.08)}
+@media (max-width:640px){
+  .bottom-bar{gap:12px;padding-inline:14px}
+  .bottom-bar .who{display:none}
+  .bottom-bar .mail{font-size:13px}
+}
+
+/* ===== باقي الصفحة ===== */
+main{max-width:860px;margin:0 auto;padding:8px 22px 56px}
+section{padding-top:44px}
+h2{
+  font-size:24px;font-weight:800;
+  margin:0 0 14px;
+  padding-bottom:10px;
+  border-bottom:1px solid var(--line);
+}
+h3{font-size:18px;margin:0 0 4px}
+p{margin:0 0 14px}
+.muted{color:var(--muted)}
+ul{margin:0;padding-inline-start:20px}
+li{margin-bottom:6px}
+.entry{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:2px;
+  padding:20px;
+  margin:0 0 16px;
+}
+.entry p:last-child{margin-bottom:0}
+.cert{margin:0 0 28px}
+.cert img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:2px}
+.cert figcaption{margin-top:10px}
+.contact-links a{display:inline-flex;align-items:center;min-height:44px;margin-inline-end:22px;font-weight:700}
+.print-link{
+  background:none;border:0;padding:0;cursor:pointer;
+  color:var(--accent);font:inherit;font-weight:700;
+  min-height:44px;display:inline-flex;align-items:center;
+}
+.print-link:hover{text-decoration:underline}
+footer{border-top:1px solid var(--line);margin-top:52px;padding-top:18px;color:var(--muted);font-size:14px}
+
+@media (prefers-reduced-motion:reduce){
+  .hero-photo{transform:none !important}
+}
+@media print{
+  .bottom-bar,.print-link{display:none}
+  body{background:#fff;color:#111;padding-bottom:0}
+  .hero{height:auto;min-height:0;padding:24px 0}
+  .hero-name{position:static;transform:none;font-size:40px !important;color:#111;text-align:right}
+  .hero-photo-wrap,.hero-fact,.hero-light{display:none}
+  .entry{background:#fff;border-color:#ccc}
+  h2{border-color:#ccc}
+  .muted,footer{color:#333}
+  a{color:#111}
+}
 </style>
 </head>
 <body>
+
+<header class="hero">
+  <div class="hero-light" aria-hidden="true"></div>
+  <h1 class="hero-name" id="heroName">أحمد شعبان</h1>
+  <div class="hero-photo-wrap">
+    <img class="hero-photo" id="heroPhoto" src="ahmed.jpg" alt="أحمد شعبان" width="1024" height="1024" fetchpriority="high">
+  </div>
+  <p class="hero-fact fact-tr"><strong>Power Egypt</strong>مبيعات ومساعد مهندس كاميرات</p>
+  <p class="hero-fact fact-tl"><strong>صيانة لابتوب ومازربورد</strong>أكاديمية سموحة، تقدير جيد جدًا</p>
+  <p class="hero-fact fact-br"><strong>كاميرات CCTV وCCNA</strong>اختيار وتركيب وصيانة</p>
+  <p class="hero-fact fact-bl"><strong>المطرية، القاهرة</strong>مواقع ومحتوى بالذكاء الاصطناعي</p>
+</header>
+
 <main>
-<h1>AHMED SHABAAN</h1>
-<p class="role">Sales Representative and Assistant Engineer — Power Egypt</p>
-<p class="muted">Al-Mataria, Cairo, Egypt · <a href="tel:+201015484013">+20 101 548 4013</a> · <a href="mailto:ahmed.s.shabaan7@gmail.com">ahmed.s.shabaan7@gmail.com</a></p>
-<button onclick="window.print()">Download CV</button>
-<h2>About</h2>
-<p>Sales Representative at Power Egypt with five years of digital marketing experience, CCTV and CCNA courses, and a strong interest in software and hardware.</p>
-<h2>Skills</h2>
-<ul>
-<li>CCTV installation and maintenance</li><li>CCNA</li><li>MCSA</li>
-<li>Desktop and laptop hardware and software maintenance</li>
-<li>Digital marketing</li><li>English</li><li>AI content creation</li>
-</ul>
-<h2>Services</h2>
-<ul>
-<li>CCTV camera selection, installation and maintenance</li>
-<li>Computer and laptop maintenance</li>
-<li>Technical drawings and site documentation</li>
-<li>Digital marketing and AI content creation</li>
-</ul>
-<h2>Experience</h2>
-<div class="card"><h3>Power Egypt — 2025</h3><p><strong>Sales Representative and Assistant Engineer</strong></p>
-<p>Camera and material selection, technical drawings and plans, supplier coordination, site visits and documentation.</p></div>
-<div class="card"><h3>ALPA MOD CO — 2020–2024</h3><p><strong>Office Manager and Director</strong></p>
-<p>Commercial advertising, marketing templates and visual offers, contractors and suppliers, material drawings and specifications for client approval.</p></div>
-<h2>Education</h2>
-<p>Omar Ibn Al-Khattab Secondary School, Al-Mataria</p>
-<h2>Certificates</h2>
-<p>Soft Skills — Excellent, Takenda Courses, 28 Feb 2026: Interviewing Skills, Leadership Skills, Time Management Skills, Active Communication &amp; Problem Solving Skills. <a href="cert-soft-skills.jpg">View certificate</a> · <a href="https://www.instagram.com/p/DVUeR2DjBFz/">Instagram post</a></p>
-<p><a href="cert-soft-skills.jpg"><img src="cert-soft-skills.jpg" alt="Soft Skills certificate, Takenda Courses" style="max-width:100%;height:auto;border-radius:8px"></a></p>
-<p>Laptop Maintenance — Very Good, Smouha Academy, 13 Mar 2026 – 13 May 2026. <a href="cert-laptop-maintenance.jpg">View certificate</a></p>
-<p><a href="cert-laptop-maintenance.jpg"><img src="cert-laptop-maintenance.jpg" alt="Laptop Maintenance certificate, Smouha Academy" style="max-width:100%;height:auto;border-radius:8px"></a></p>
-<p>Motherboard Maintenance — Very Good, Smouha Academy, 13 Mar 2026 – 13 May 2026. <a href="cert-motherboard-maintenance.jpg">View certificate</a></p>
-<p><a href="cert-motherboard-maintenance.jpg"><img src="cert-motherboard-maintenance.jpg" alt="Motherboard Maintenance certificate, Smouha Academy" style="max-width:100%;height:auto;border-radius:8px"></a></p>
-<h2>Portfolio</h2>
-<div class="card"><h3>TALIN Store</h3>
-<p><a href="https://talin-store.pages.dev">talin-store.pages.dev</a></p>
-<p class="muted">Online lingerie &amp; homewear store — product catalog, colors and sizes, cart, cash-on-delivery ordering and WhatsApp order flow.</p></div>
-<div class="card"><h3>TALIN Dashboard</h3>
-<p class="muted">talin-store.pages.dev/team.html (Private)</p>
-<p class="muted">Private operations dashboard for orders, products, marketers and commissions.</p></div>
-<h2>Contact</h2>
-<p><a href="https://facebook.com/ahmedshabaan1711">Facebook</a> · <a href="https://www.instagram.com/ahmed_sh3baan1">Instagram</a> · <a href="https://www.linkedin.com/in/ahmed-s-shabaan-564aab124/">LinkedIn</a></p>
+  <section aria-labelledby="about">
+    <h2 id="about">عنّي</h2>
+    <p>أنا أحمد شعبان، شغلي اليومي في Power Egypt: باختار الكاميرات والخامات للعميل، وأعمل الرسومات والخطط الفنية، وأتابع الموردين وزيارات المواقع وتوثيقها. قبلها كنت مدير مكتب في ALPA MOD من 2020 ل2024، مسؤول عن الإعلانات وقوالب التسويق والعروض البصرية والتعامل مع المقاولين والموردين.</p>
+    <p>بره الشغل بصمم مواقع بأدوات الذكاء الاصطناعي وبعمل محتوى AI، وآخر شغل منشور ليا متجر TALIN اللي في قسم الأعمال تحت. ومعايا شهادات صيانة لابتوب ومازربورد من أكاديمية سموحة وشهادة Soft Skills من Takenda Courses، وصورهم تحت بنفسها.</p>
+    <!-- NEEDS REAL PROOF: خبرة التسويق الرقمي خمس سنين مذكورة في الـCV الأصلي من غير دليل منشور، فمش مكتوبة هنا كرقم. -->
+  </section>
+
+  <section aria-labelledby="skills">
+    <h2 id="skills">المهارات</h2>
+    <ul>
+      <li>تركيب وصيانة كاميرات CCTV</li>
+      <li>CCNA</li>
+      <li>MCSA</li>
+      <li>صيانة هاردوير وسوفتوير للكمبيوتر واللابتوب</li>
+      <li>تسويق رقمي</li>
+      <li>تصميم مواقع وصناعة محتوى بالذكاء الاصطناعي</li>
+      <li>إنجليزي</li>
+    </ul>
+    <!-- NEEDS REAL PROOF: شهادات CCNA وMCSA مش موجودة بصورها في ملفات الموقع، محتاجة صور الشهادات أو لينكات تحقق. -->
+  </section>
+
+  <section aria-labelledby="services">
+    <h2 id="services">الخدمات</h2>
+    <ul>
+      <li>اختيار كاميرات CCTV وتركيبها وصيانتها</li>
+      <li>صيانة كمبيوتر ولابتوب، هاردوير وسوفتوير</li>
+      <li>رسومات فنية وتوثيق مواقع</li>
+      <li>تصميم مواقع وتسويق رقمي ومحتوى بالذكاء الاصطناعي</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="experience">
+    <h2 id="experience">الخبرة</h2>
+    <div class="entry">
+      <h3>Power Egypt — 2025</h3>
+      <p><strong>مندوب مبيعات ومساعد مهندس</strong></p>
+      <p class="muted">اختيار الكاميرات والخامات، رسومات وخطط فنية، تنسيق مع الموردين، زيارات مواقع وتوثيقها.</p>
+    </div>
+    <div class="entry">
+      <h3>ALPA MOD CO — 2020–2024</h3>
+      <p><strong>مدير مكتب ومدير</strong></p>
+      <p class="muted">إعلانات تجارية وقوالب تسويق وعروض بصرية، التعامل مع المقاولين والموردين، رسومات ومواصفات خامات لاعتماد العميل.</p>
+    </div>
+    <!-- NEEDS REAL PROOF: مفيش خطابات خبرة أو إثبات توظيف منشور لـPower Egypt وALPA MOD في ملفات الموقع. -->
+  </section>
+
+  <section aria-labelledby="education">
+    <h2 id="education">التعليم</h2>
+    <p>مدرسة عمر بن الخطاب الثانوية، المطرية</p>
+  </section>
+
+  <section aria-labelledby="certificates">
+    <h2 id="certificates">الشهادات</h2>
+
+    <figure class="cert">
+      <a href="cert-laptop-maintenance.jpg"><img src="cert-laptop-maintenance.jpg" alt="شهادة صيانة لابتوب من أكاديمية سموحة" width="1987" height="1475" loading="lazy"></a>
+      <figcaption>صيانة لابتوب، تقدير جيد جدًا، أكاديمية سموحة، 13 مارس – 13 مايو 2026. <a href="cert-laptop-maintenance.jpg">الصورة كاملة</a></figcaption>
+    </figure>
+
+    <figure class="cert">
+      <a href="cert-motherboard-maintenance.jpg"><img src="cert-motherboard-maintenance.jpg" alt="شهادة صيانة مازربورد من أكاديمية سموحة" width="2027" height="1505" loading="lazy"></a>
+      <figcaption>صيانة مازربورد، تقدير جيد جدًا، أكاديمية سموحة، 13 مارس – 13 مايو 2026. <a href="cert-motherboard-maintenance.jpg">الصورة كاملة</a></figcaption>
+    </figure>
+
+    <figure class="cert">
+      <a href="cert-soft-skills.jpg"><img src="cert-soft-skills.jpg" alt="شهادة Soft Skills من Takenda Courses" width="1123" height="798" loading="lazy"></a>
+      <figcaption>Soft Skills، تقدير ممتاز، Takenda Courses، 28 فبراير 2026: مهارات المقابلات والقيادة وإدارة الوقت والتواصل الفعال وحل المشكلات. <a href="cert-soft-skills.jpg">الصورة كاملة</a> و<a href="https://www.instagram.com/p/DVUeR2DjBFz/">بوست إنستجرام</a></figcaption>
+    </figure>
+  </section>
+
+  <section aria-labelledby="portfolio">
+    <h2 id="portfolio">الأعمال</h2>
+    <div class="entry">
+      <h3>TALIN Store</h3>
+      <p><a href="https://talin-store.pages.dev">talin-store.pages.dev</a></p>
+      <p class="muted">متجر لانجيري وهوم وير أونلاين: كتالوج منتجات بالألوان والمقاسات، عربة شراء، طلب بالدفع عند الاستلام، وإتمام الطلب على واتساب.</p>
+    </div>
+    <div class="entry">
+      <h3>TALIN Dashboard</h3>
+      <p class="muted" dir="ltr" style="text-align:right">talin-store.pages.dev/team.html (Private)</p>
+      <p class="muted">داشبورد تشغيل خاصة بالطلبات والمنتجات والمسوقين والعمولات. اللينك مكتوب كنص بس لأنه خاص ومش مفتوح للعامة.</p>
+    </div>
+    <!-- NEEDS REAL PROOF: مفيش سكرين شوت آمنة من داشبورد TALIN من غير بيانات عملاء أو كود دخول، فالكارت نصي بس. -->
+  </section>
+
+  <section aria-labelledby="contact">
+    <h2 id="contact">التواصل</h2>
+    <p>المطرية، القاهرة، مصر</p>
+    <p>تليفون وواتساب: <a href="tel:+201015484013" dir="ltr">+20 101 548 4013</a></p>
+    <p>إيميل: <a href="mailto:ahmed.s.shabaan7@gmail.com" dir="ltr">ahmed.s.shabaan7@gmail.com</a></p>
+    <p class="contact-links">
+      <a href="https://facebook.com/ahmedshabaan1711">فيسبوك ahmedshabaan1711</a>
+      <a href="https://www.instagram.com/ahmed_sh3baan1">إنستجرام ahmed_sh3baan1</a>
+      <a href="https://www.linkedin.com/in/ahmed-s-shabaan-564aab124/">لينكدإن</a>
+    </p>
+    <p><button class="print-link" type="button" onclick="window.print()">اطبع أو احفظ الـCV PDF</button></p>
+  </section>
+
+  <footer>أحمد شعبان، المطرية، القاهرة</footer>
 </main>
+
+<nav class="bottom-bar" aria-label="التواصل السريع">
+  <span class="who">أحمد شعبان</span>
+  <a class="mail" href="mailto:ahmed.s.shabaan7@gmail.com">ahmed.s.shabaan7@gmail.com</a>
+  <a class="btn-main" href="https://wa.me/201015484013">كلّمني</a>
+</nav>
+
+<script>
+(function(){
+  "use strict";
+  var name=document.getElementById("heroName");
+  var photo=document.getElementById("heroPhoto");
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* الاسم بعرض الشاشة بالظبط: نقيس عرضه ونظبط مقاس الخط، من غير letter-spacing */
+  function fitName(){
+    name.style.fontSize="100px";
+    var w=name.scrollWidth;
+    if(w>0){
+      name.style.fontSize=(100*(window.innerWidth*0.985)/w)+"px";
+    }
+  }
+  fitName();
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fitName);}
+
+  /* زوم بطيء واحد على الصورة مع السكرول */
+  var ticking=false;
+  function zoom(){
+    ticking=false;
+    if(reduced.matches){photo.style.transform="";return;}
+    var p=Math.min(window.scrollY/window.innerHeight,1);
+    photo.style.transform="scale("+(1+p*0.08).toFixed(4)+")";
+  }
+  function onScroll(){
+    if(!ticking){ticking=true;window.requestAnimationFrame(zoom);}
+  }
+  window.addEventListener("scroll",onScroll,{passive:true});
+  window.addEventListener("resize",function(){fitName();onScroll();},{passive:true});
+  if(reduced.addEventListener){reduced.addEventListener("change",zoom);}
+  zoom();
+})();
+</script>
 </body>
 </html>
