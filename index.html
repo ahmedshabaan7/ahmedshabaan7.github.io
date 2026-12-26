@@ -164,6 +164,21 @@ h1,h2{background:linear-gradient(90deg,#0b1f3a,#b7791f 55%,#c2185b 110%);-webkit
 #scrollProgress{background:linear-gradient(90deg,#b7791f,#f3d27a,#c2185b)}
 @media print{body{background:#fff}h1,h2{background:none;color:#111}}
 </style>
+
+<style id="pro-polish-20261226">
+:root{--pro-radius:22px}
+html{scroll-behavior:smooth}body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto}button,a,input,select,textarea{font:inherit}button,a{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #f2c94c;outline-offset:3px;border-radius:8px}
+@media(max-width:640px){body{font-size:16px}h1{line-height:1.08}h2{line-height:1.2}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+.hero{min-height:auto;padding-block:clamp(36px,7vw,84px)}.hero-copy{max-width:760px}.lede{line-height:1.9}
+.btn{min-height:50px;padding-inline:24px;border-radius:999px}.entry,.cert{border-radius:var(--pro-radius);box-shadow:0 14px 40px rgba(31,38,64,.10)}
+.cert img{border-radius:16px;object-fit:cover}.contact-links a{min-height:48px}
+@media(max-width:640px){.hero{padding-top:28px}.hero-photo-wrap{max-width:min(86vw,380px);margin-inline:auto}.hero-cta{display:grid;grid-template-columns:1fr}.btn{width:100%;justify-content:center}.entry{padding:20px}}
+@media print{body{background:#fff!important}.hero{min-height:auto;padding:20px 0}.btn,.print-link{display:none!important}.entry,.cert{box-shadow:none;break-inside:avoid}}
+</style>
 </head>
 <body>
 <div id="scrollProgress" aria-hidden="true"></div>
