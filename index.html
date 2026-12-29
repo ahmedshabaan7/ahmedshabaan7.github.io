@@ -202,6 +202,37 @@ html[dir="ltr"] .entry.is-in:hover{transform:translateX(6px)}
 }
 @media print{.lang-toggle{display:none!important}}
 </style>
+<style>/* navbar no gaps + no blue tap square 2026-12-26 */
+html,body{margin:0!important}
+nav{position:fixed!important;top:0!important;right:0!important;left:0!important;width:100%!important;max-width:none!important;margin:0!important;border-radius:0!important;transform:none!important}
+.nav-in{width:100%!important;max-width:none!important;margin:0!important;padding:0 12px!important;height:64px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;box-sizing:border-box!important}
+.nav-cta,#langToggle{min-height:44px!important;flex:0 0 auto!important}
+@media(max-width:640px){.nav-links,.nav-socials{display:none!important}nav .logo svg,nav .logo img{max-height:44px!important;width:auto!important}}
+*{-webkit-tap-highlight-color:transparent!important;tap-highlight-color:transparent!important}
+a,button,[role="button"],input,select,textarea,label{outline:none}
+a:focus,button:focus,[role="button"]:focus{outline:none}
+a:focus-visible,button:focus-visible,[role="button"]:focus-visible,input:focus-visible{outline:2px solid #FF8A3D;outline-offset:3px;border-radius:8px}
+</style>
+<style>/* responsive fixes 2026-12-29: hero-top row, cert link tap target, contact email fit, wide cert centering */
+.cert.wide{margin-inline:auto}
+.cert figcaption a{display:inline-flex;align-items:center;min-height:44px;padding-inline:2px;vertical-align:middle}
+@media(max-width:480px){
+  .hero-top{flex-wrap:nowrap;gap:8px;font-size:13px}
+  .hero-top>span{white-space:nowrap}
+  .lang-toggle{padding:8px 14px;flex:0 0 auto}
+}
+@media(max-width:360px){
+  .hero-top{font-size:12.5px;gap:6px}
+  .lang-toggle{padding-inline:12px}
+}
+@media(max-width:400px){
+  .contact-big{font-size:clamp(16px,5.4vw,20px);line-height:2}
+  .contact-big a{display:inline-block;padding-block:6px}
+}
+@media(min-width:641px){
+  .contact-big{margin-bottom:24px}
+}
+</style>
 </head>
 <body>
 <div id="scrollProgress" aria-hidden="true"></div>
